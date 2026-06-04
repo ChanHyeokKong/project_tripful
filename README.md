@@ -31,3 +31,24 @@ Health check:
 ```bash
 curl http://localhost:8080/api/health
 ```
+
+### JPA and Querydsl
+
+The backend includes Spring Data JPA, Querydsl, and an in-memory H2 database for local development.
+
+- H2 console: `http://localhost:8080/h2-console`
+- JDBC URL: `jdbc:h2:mem:tripful`
+- Sample entity/repositories: `com.tripful.api.trip`
+- Querydsl bean: `QuerydslConfig`
+
+Querydsl Q classes are generated during Maven compile under `backend/target/generated-sources/annotations`.
+
+## IntelliJ IDEA
+
+Shared run configurations are available under the Run/Debug configuration selector:
+
+- `Backend - Spring Boot`: runs the Spring Boot API on `http://localhost:8080`
+- `Frontend - Vite`: runs the Vite dev server
+- `Tripful - Full Stack`: starts both backend and frontend together
+
+If IntelliJ asks for project setup, use Java 8 as the Project SDK and use IntelliJ's bundled Maven or a locally installed Maven.

@@ -15,6 +15,7 @@ frontend/dist
 frontend/dist-ssr
 backend/target
 *.local
+backend/src/main/resources/application.yml
 
 # Editor directories and files
 .vscode/*

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import heroImg from './assets/hero.png'
@@ -6,6 +6,40 @@ import './App.css'
 
 function App() {
   const [count, setCount] = useState(0)
+  const [health, setHealth] = useState(null)
+  const [healthError, setHealthError] = useState('')
+
+  useEffect(() => {
+    let isMounted = true
+
+    async function loadHealth() {
+      try {
+        const response = await fetch('/api/health')
+
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`)
+        }
+
+        const data = await response.json()
+
+        if (isMounted) {
+          setHealth(data)
+          setHealthError('')
+        }
+      } catch (error) {
+        if (isMounted) {
+          setHealth(null)
+          setHealthError(error.message)
+        }
+      }
+    }
+
+    loadHealth()
+
+    return () => {
+      isMounted = false
+    }
+  }, [])
 
   return (
     <>
@@ -28,6 +62,21 @@ function App() {
         >
           Count is {count}
         </button>
+        <div className={`api-health ${health ? 'is-ok' : 'is-error'}`}>
+          <span className="api-health__label">API</span>
+          {health ? (
+            <div className="api-health__content">
+              <strong>{health.status}</strong>
+              <span>{health.service}</span>
+              <time dateTime={health.timestamp}>{health.timestamp}</time>
+            </div>
+          ) : (
+            <div className="api-health__content">
+              <strong>not connected</strong>
+              <span>{healthError || 'Loading health check...'}</span>
+            </div>
+          )}
+        </div>
       </section>
 
       <div className="ticks"></div>
