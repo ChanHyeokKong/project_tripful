@@ -1,4 +1,4 @@
-package com.tripful.api.config;
+package com.tripful.api.common.config;
 
 import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;

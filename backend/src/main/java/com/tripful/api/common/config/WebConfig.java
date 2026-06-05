@@ -1,4 +1,4 @@
-package com.tripful.api.config;
+package com.tripful.api.common.config;
 
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
